@@ -1,0 +1,650 @@
+// ==================== ENTIDADES ====================
+
+class Jovem {
+    private int id;
+    private String nome;
+    private String dataNascimento;
+    private String situacaoSocial;
+    private String estagioFormacao;
+    private String dataIngresso;
+    private String documento;
+    private String contato;
+    private String historicoFamiliar;
+    private String condicoesMedicas;
+    
+    public Jovem(int id, String nome, String dataNascimento, String situacaoSocial) {
+        this.id = id;
+        this.nome = nome;
+        this.dataNascimento = dataNascimento;
+        this.situacaoSocial = situacaoSocial;
+        this.estagioFormacao = "Acolhimento";
+        this.dataIngresso = java.time.LocalDate.now().toString();
+    }
+    
+    public void cadastrar() {
+        System.out.println("Jovem cadastrado: " + this.nome);
+    }
+    
+    public void atualizar(String estagioFormacao) {
+        this.estagioFormacao = estagioFormacao;
+        System.out.println("Estágio atualizado para: " + estagioFormacao);
+    }
+    
+    public String consultarProgresso() {
+        return "Jovem: " + nome + " | Estágio: " + estagioFormacao;
+    }
+    
+    public int getId() { return id; }
+    public String getNome() { return nome; }
+    public String getEstagioFormacao() { return estagioFormacao; }
+    public void setEstagioFormacao(String estagioFormacao) { this.estagioFormacao = estagioFormacao; }
+}
+
+class Professor {
+    private int id;
+    private String nome;
+    private String especialidade;
+    private int cargaHoraria;
+    private String dataIngresso;
+    
+    public Professor(int id, String nome, String especialidade, int cargaHoraria) {
+        this.id = id;
+        this.nome = nome;
+        this.especialidade = especialidade;
+        this.cargaHoraria = cargaHoraria;
+        this.dataIngresso = java.time.LocalDate.now().toString();
+    }
+    
+    public void cadastrar() {
+        System.out.println("Professor cadastrado: " + this.nome);
+    }
+    
+    public void atribuirTurma(Curso curso) {
+        System.out.println("Professor " + nome + " atribuído ao curso " + curso.getNome());
+    }
+    
+    public void registrarAvaliacao(Jovem jovem, double nota) {
+        System.out.println("Nota " + nota + " registrada para " + jovem.getNome());
+    }
+    
+    public int getId() { return id; }
+    public String getNome() { return nome; }
+    public String getEspecialidade() { return especialidade; }
+}
+
+class Curso {
+    private int id;
+    private String nome;
+    private int cargaHoraria;
+    private String descricao;
+    private String prerequisitos;
+    private java.util.List<Jovem> matriculados;
+    private Professor professor;
+    
+    public Curso(int id, String nome, int cargaHoraria, String descricao) {
+        this.id = id;
+        this.nome = nome;
+        this.cargaHoraria = cargaHoraria;
+        this.descricao = descricao;
+        this.matriculados = new java.util.ArrayList<>();
+    }
+    
+    public void criar() {
+        System.out.println("Curso criado: " + this.nome);
+    }
+    
+    public void matricularJovem(Jovem jovem) {
+        matriculados.add(jovem);
+        System.out.println(jovem.getNome() + " matriculado em " + this.nome);
+    }
+    
+    public void definirCronograma() {
+        System.out.println("Cronograma definido para o curso: " + this.nome);
+    }
+    
+    public int getId() { return id; }
+    public String getNome() { return nome; }
+    public void setProfessor(Professor professor) { this.professor = professor; }
+}
+
+class Produto {
+    private int id;
+    private String nome;
+    private String categoria;
+    private double preco;
+    private int tempoProducao;
+    private String materiaisNecessarios;
+    private int estoque;
+    
+    public Produto(int id, String nome, String categoria, double preco, int tempoProducao) {
+        this.id = id;
+        this.nome = nome;
+        this.categoria = categoria;
+        this.preco = preco;
+        this.tempoProducao = tempoProducao;
+        this.estoque = 0;
+    }
+    
+    public void cadastrar() {
+        System.out.println("Produto cadastrado: " + this.nome);
+    }
+    
+    public double calcularCusto() {
+        return preco * 0.65;
+    }
+    
+    public void atualizarEstoque(int quantidade) {
+        this.estoque += quantidade;
+        System.out.println("Estoque atualizado: " + this.nome + " = " + this.estoque);
+    }
+    
+    public int getId() { return id; }
+    public String getNome() { return nome; }
+    public String getCategoria() { return categoria; }
+    public double getPreco() { return preco; }
+    public int getEstoque() { return estoque; }
+}
+
+class ItemPedido {
+    private Produto produto;
+    private int quantidade;
+    private double subtotal;
+    
+    public ItemPedido(Produto produto, int quantidade) {
+        this.produto = produto;
+        this.quantidade = quantidade;
+        this.subtotal = produto.getPreco() * quantidade;
+    }
+    
+    public Produto getProduto() { return produto; }
+    public int getQuantidade() { return quantidade; }
+    public double getSubtotal() { return subtotal; }
+}
+
+class Cliente {
+    private int id;
+    private String nome;
+    private String tipo;
+    private String pais;
+    private String contato;
+    
+    public Cliente(int id, String nome, String tipo, String pais) {
+        this.id = id;
+        this.nome = nome;
+        this.tipo = tipo;
+        this.pais = pais;
+    }
+    
+    public int getId() { return id; }
+    public String getNome() { return nome; }
+    public String getTipo() { return tipo; }
+}
+
+class Pedido {
+    private int id;
+    private Cliente cliente;
+    private String dataPedido;
+    private java.util.List<ItemPedido> itens;
+    private double valorTotal;
+    private String status;
+    
+    public Pedido(int id, Cliente cliente) {
+        this.id = id;
+        this.cliente = cliente;
+        this.dataPedido = java.time.LocalDate.now().toString();
+        this.itens = new java.util.ArrayList<>();
+        this.status = "Pendente";
+        this.valorTotal = 0.0;
+    }
+    
+    public void criar() {
+        System.out.println("Pedido criado: #" + this.id + " para " + cliente.getNome());
+    }
+    
+    public void adicionarItem(Produto produto, int quantidade) {
+        ItemPedido item = new ItemPedido(produto, quantidade);
+        itens.add(item);
+        valorTotal += item.getSubtotal();
+        System.out.println("Item adicionado: " + produto.getNome() + " x" + quantidade);
+    }
+    
+    public void processar() {
+        this.status = "Processando";
+        System.out.println("Pedido #" + id + " em processamento");
+    }
+    
+    public void atualizarStatus(String novoStatus) {
+        this.status = novoStatus;
+        System.out.println("Status do pedido #" + id + ": " + novoStatus);
+    }
+    
+    public int getId() { return id; }
+    public double getValorTotal() { return valorTotal; }
+    public String getStatus() { return status; }
+}
+
+class MovimentacaoFinanceira {
+    private int id;
+    private String tipo;
+    private double valor;
+    private String data;
+    private String categoria;
+    private String descricao;
+    
+    public MovimentacaoFinanceira(int id, String tipo, double valor, String categoria, String descricao) {
+        this.id = id;
+        this.tipo = tipo;
+        this.valor = valor;
+        this.data = java.time.LocalDate.now().toString();
+        this.categoria = categoria;
+        this.descricao = descricao;
+    }
+    
+    public void registrar() {
+        System.out.println("Movimentação registrada: " + tipo + " - R$ " + valor);
+    }
+    
+    public void classificar(String novaCategoria) {
+        this.categoria = novaCategoria;
+    }
+    
+    public String gerarRelatorio() {
+        return String.format("[%s] %s: R$ %.2f - %s", data, tipo, valor, descricao);
+    }
+    
+    public String getTipo() { return tipo; }
+    public double getValor() { return valor; }
+    public String getCategoria() { return categoria; }
+}
+
+class Usuario {
+    private int id;
+    private String login;
+    private String senha;
+    private String perfil;
+    private boolean ativo;
+    
+    public Usuario(int id, String login, String senha, String perfil) {
+        this.id = id;
+        this.login = login;
+        this.senha = senha;
+        this.perfil = perfil;
+        this.ativo = true;
+    }
+    
+    public boolean autenticar(String senhaInformada) {
+        return this.senha.equals(senhaInformada) && this.ativo;
+    }
+    
+    public boolean temPermissao(String funcionalidade) {
+        switch(perfil) {
+            case "Administrador": return true;
+            case "Coordenador": return !funcionalidade.equals("Configurações");
+            case "Professor": return funcionalidade.equals("Educacional");
+            case "Jovem": return funcionalidade.equals("ConsultaPessoal");
+            default: return false;
+        }
+    }
+    
+    public String getLogin() { return login; }
+    public String getPerfil() { return perfil; }
+}
+
+// ==================== GERENCIADORES ====================
+
+class GestorJovens {
+    private java.util.List<Jovem> jovens;
+    
+    public GestorJovens() {
+        this.jovens = new java.util.ArrayList<>();
+    }
+    
+    public void cadastrarJovem(Jovem jovem) {
+        jovens.add(jovem);
+        jovem.cadastrar();
+    }
+    
+    public Jovem buscarPorId(int id) {
+        return jovens.stream()
+            .filter(j -> j.getId() == id)
+            .findFirst()
+            .orElse(null);
+    }
+    
+    public void atualizarEstagio(int idJovem, String novoEstagio) {
+        Jovem jovem = buscarPorId(idJovem);
+        if (jovem != null) {
+            jovem.atualizar(novoEstagio);
+        }
+    }
+    
+    public void listarTodos() {
+        System.out.println("\n=== LISTA DE JOVENS ===");
+        jovens.forEach(j -> System.out.println(j.consultarProgresso()));
+    }
+    
+    public int contarPorEstagio(String estagio) {
+        return (int) jovens.stream()
+            .filter(j -> j.getEstagioFormacao().equals(estagio))
+            .count();
+    }
+}
+
+class GestorAcademico {
+    private java.util.List<Curso> cursos;
+    private java.util.List<Professor> professores;
+    
+    public GestorAcademico() {
+        this.cursos = new java.util.ArrayList<>();
+        this.professores = new java.util.ArrayList<>();
+    }
+    
+    public void cadastrarCurso(Curso curso) {
+        cursos.add(curso);
+        curso.criar();
+    }
+    
+    public void cadastrarProfessor(Professor professor) {
+        professores.add(professor);
+        professor.cadastrar();
+    }
+    
+    public void atribuirProfessorCurso(int idProfessor, int idCurso) {
+        Professor prof = professores.stream()
+            .filter(p -> p.getId() == idProfessor)
+            .findFirst().orElse(null);
+        
+        Curso curso = cursos.stream()
+            .filter(c -> c.getId() == idCurso)
+            .findFirst().orElse(null);
+        
+        if (prof != null && curso != null) {
+            curso.setProfessor(prof);
+            prof.atribuirTurma(curso);
+        }
+    }
+    
+    public void matricularJovemCurso(Jovem jovem, int idCurso) {
+        Curso curso = cursos.stream()
+            .filter(c -> c.getId() == idCurso)
+            .findFirst().orElse(null);
+        
+        if (curso != null) {
+            curso.matricularJovem(jovem);
+        }
+    }
+}
+
+class GestorProducao {
+    private java.util.List<Produto> produtos;
+    private java.util.Map<String, Integer> metasProducao;
+    
+    public GestorProducao() {
+        this.produtos = new java.util.ArrayList<>();
+        this.metasProducao = new java.util.HashMap<>();
+    }
+    
+    public void cadastrarProduto(Produto produto) {
+        produtos.add(produto);
+        produto.cadastrar();
+    }
+    
+    public void registrarProducao(int idProduto, int quantidade) {
+        Produto produto = produtos.stream()
+            .filter(p -> p.getId() == idProduto)
+            .findFirst().orElse(null);
+        
+        if (produto != null) {
+            produto.atualizarEstoque(quantidade);
+        }
+    }
+    
+    public void definirMeta(String categoria, int quantidade) {
+        metasProducao.put(categoria, quantidade);
+        System.out.println("Meta definida: " + categoria + " = " + quantidade);
+    }
+    
+    public void relatorioEstoque() {
+        System.out.println("\n=== RELATÓRIO DE ESTOQUE ===");
+        produtos.forEach(p -> 
+            System.out.printf("%s (%s): %d unidades\n", 
+                p.getNome(), p.getCategoria(), p.getEstoque())
+        );
+    }
+    
+    public int estoqueTotal() {
+        return produtos.stream().mapToInt(Produto::getEstoque).sum();
+    }
+}
+
+class GestorFinanceiro {
+    private java.util.List<MovimentacaoFinanceira> movimentacoes;
+    private double saldoAtual;
+    
+    public GestorFinanceiro() {
+        this.movimentacoes = new java.util.ArrayList<>();
+        this.saldoAtual = 0.0;
+    }
+    
+    public void registrarReceita(double valor, String categoria, String descricao) {
+        MovimentacaoFinanceira mov = new MovimentacaoFinanceira(
+            movimentacoes.size() + 1, "Receita", valor, categoria, descricao
+        );
+        movimentacoes.add(mov);
+        mov.registrar();
+        saldoAtual += valor;
+    }
+    
+    public void registrarDespesa(double valor, String categoria, String descricao) {
+        MovimentacaoFinanceira mov = new MovimentacaoFinanceira(
+            movimentacoes.size() + 1, "Despesa", valor, categoria, descricao
+        );
+        movimentacoes.add(mov);
+        mov.registrar();
+        saldoAtual -= valor;
+    }
+    
+    public void relatorioFluxoCaixa() {
+        System.out.println("\n=== RELATÓRIO FINANCEIRO ===");
+        double receitas = movimentacoes.stream()
+            .filter(m -> m.getTipo().equals("Receita"))
+            .mapToDouble(MovimentacaoFinanceira::getValor)
+            .sum();
+        
+        double despesas = movimentacoes.stream()
+            .filter(m -> m.getTipo().equals("Despesa"))
+            .mapToDouble(MovimentacaoFinanceira::getValor)
+            .sum();
+        
+        System.out.printf("Receitas: R$ %.2f\n", receitas);
+        System.out.printf("Despesas: R$ %.2f\n", despesas);
+        System.out.printf("Saldo: R$ %.2f\n", saldoAtual);
+    }
+    
+    public double getSaldoAtual() { return saldoAtual; }
+}
+
+class GestorVendas {
+    private java.util.List<Pedido> pedidos;
+    private java.util.List<Cliente> clientes;
+    
+    public GestorVendas() {
+        this.pedidos = new java.util.ArrayList<>();
+        this.clientes = new java.util.ArrayList<>();
+    }
+    
+    public void cadastrarCliente(Cliente cliente) {
+        clientes.add(cliente);
+        System.out.println("Cliente cadastrado: " + cliente.getNome());
+    }
+    
+    public Pedido criarPedido(int idCliente) {
+        Cliente cliente = clientes.stream()
+            .filter(c -> c.getId() == idCliente)
+            .findFirst().orElse(null);
+        
+        if (cliente != null) {
+            Pedido pedido = new Pedido(pedidos.size() + 1, cliente);
+            pedidos.add(pedido);
+            pedido.criar();
+            return pedido;
+        }
+        return null;
+    }
+    
+    public void finalizarPedido(int idPedido) {
+        Pedido pedido = pedidos.stream()
+            .filter(p -> p.getId() == idPedido)
+            .findFirst().orElse(null);
+        
+        if (pedido != null) {
+            pedido.processar();
+            pedido.atualizarStatus("Finalizado");
+        }
+    }
+    
+    public void relatorioVendas() {
+        System.out.println("\n=== RELATÓRIO DE VENDAS ===");
+        double total = pedidos.stream()
+            .mapToDouble(Pedido::getValorTotal)
+            .sum();
+        System.out.printf("Total de pedidos: %d\n", pedidos.size());
+        System.out.printf("Valor total: R$ %.2f\n", total);
+    }
+}
+
+// ==================== SISTEMA PRINCIPAL ====================
+
+class SistemaONG {
+    private GestorJovens gestorJovens;
+    private GestorAcademico gestorAcademico;
+    private GestorProducao gestorProducao;
+    private GestorFinanceiro gestorFinanceiro;
+    private GestorVendas gestorVendas;
+    private Usuario usuarioLogado;
+    
+    public SistemaONG() {
+        this.gestorJovens = new GestorJovens();
+        this.gestorAcademico = new GestorAcademico();
+        this.gestorProducao = new GestorProducao();
+        this.gestorFinanceiro = new GestorFinanceiro();
+        this.gestorVendas = new GestorVendas();
+    }
+    
+    public boolean login(String login, String senha) {
+        Usuario user = new Usuario(1, login, senha, "Administrador");
+        if (user.autenticar(senha)) {
+            this.usuarioLogado = user;
+            System.out.println("Login bem-sucedido: " + user.getLogin());
+            return true;
+        }
+        return false;
+    }
+    
+    public void inicializarDadosDemo() {
+        System.out.println("\n=== INICIALIZANDO DADOS DEMO ===\n");
+        
+        Jovem j1 = new Jovem(1, "Carlos Silva", "2005-03-15", "Vulnerabilidade Social");
+        Jovem j2 = new Jovem(2, "Maria Santos", "2004-07-22", "Situação de Rua");
+        Jovem j3 = new Jovem(3, "João Oliveira", "2006-11-08", "Vulnerabilidade Social");
+        
+        gestorJovens.cadastrarJovem(j1);
+        gestorJovens.cadastrarJovem(j2);
+        gestorJovens.cadastrarJovem(j3);
+        
+        Professor p1 = new Professor(1, "Ana Costa", "Produção de Brinquedos", 40);
+        Professor p2 = new Professor(2, "Pedro Lima", "Educação Básica", 30);
+        
+        gestorAcademico.cadastrarProfessor(p1);
+        gestorAcademico.cadastrarProfessor(p2);
+        
+        Curso c1 = new Curso(1, "Produção de Brinquedos Sustentáveis", 240, "Curso técnico de fabricação");
+        Curso c2 = new Curso(2, "Alfabetização e Matemática", 180, "Educação básica");
+        
+        gestorAcademico.cadastrarCurso(c1);
+        gestorAcademico.cadastrarCurso(c2);
+        gestorAcademico.atribuirProfessorCurso(1, 1);
+        gestorAcademico.atribuirProfessorCurso(2, 2);
+        
+        gestorAcademico.matricularJovemCurso(j1, 1);
+        gestorAcademico.matricularJovemCurso(j2, 2);
+        
+        Produto prod1 = new Produto(1, "Quebra-cabeça Madeira", "Madeira Reflorestada", 45.00, 120);
+        Produto prod2 = new Produto(2, "Carrinho Sustentável", "Madeira Reflorestada", 35.00, 90);
+        Produto prod3 = new Produto(3, "Boneca de Tecido", "Tecido Orgânico", 50.00, 150);
+        Produto prod4 = new Produto(4, "Kit Jardinagem Infantil", "Kits Educativos", 60.00, 180);
+        
+        gestorProducao.cadastrarProduto(prod1);
+        gestorProducao.cadastrarProduto(prod2);
+        gestorProducao.cadastrarProduto(prod3);
+        gestorProducao.cadastrarProduto(prod4);
+        
+        gestorProducao.registrarProducao(1, 150);
+        gestorProducao.registrarProducao(2, 100);
+        gestorProducao.registrarProducao(3, 80);
+        gestorProducao.registrarProducao(4, 50);
+        
+        Cliente cli1 = new Cliente(1, "Escola Verde Vida", "Instituição Educacional", "Brasil");
+        Cliente cli2 = new Cliente(2, "EcoToys International", "Loja Especializada", "Alemanha");
+        
+        gestorVendas.cadastrarCliente(cli1);
+        gestorVendas.cadastrarCliente(cli2);
+        
+        Pedido ped1 = gestorVendas.criarPedido(1);
+        if (ped1 != null) {
+            ped1.adicionarItem(prod1, 50);
+            ped1.adicionarItem(prod2, 30);
+            gestorVendas.finalizarPedido(ped1.getId());
+            gestorFinanceiro.registrarReceita(ped1.getValorTotal(), "Vendas", "Pedido #" + ped1.getId());
+        }
+        
+        Pedido ped2 = gestorVendas.criarPedido(2);
+        if (ped2 != null) {
+            ped2.adicionarItem(prod3, 40);
+            ped2.adicionarItem(prod4, 25);
+            gestorVendas.finalizarPedido(ped2.getId());
+            gestorFinanceiro.registrarReceita(ped2.getValorTotal(), "Vendas", "Pedido #" + ped2.getId());
+        }
+        
+        gestorFinanceiro.registrarReceita(50000.00, "Doações", "Doação empresa parceira");
+        gestorFinanceiro.registrarDespesa(15000.00, "Materiais", "Compra de insumos");
+        gestorFinanceiro.registrarDespesa(8000.00, "Alimentação", "Refeições mensal");
+        
+        gestorJovens.atualizarEstagio(2, "Formação Profissional");
+        gestorJovens.atualizarEstagio(3, "Produção Remunerada");
+    }
+    
+    public void exibirDashboard() {
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("    SISTEMA ONG JOVENS AMBIENTALISTAS - DASHBOARD");
+        System.out.println("=".repeat(60));
+        
+        gestorJovens.listarTodos();
+        
+        System.out.println("\n--- Estatísticas de Jovens ---");
+        System.out.println("Acolhimento: " + gestorJovens.contarPorEstagio("Acolhimento"));
+        System.out.println("Formação: " + gestorJovens.contarPorEstagio("Formação Profissional"));
+        System.out.println("Produção: " + gestorJovens.contarPorEstagio("Produção Remunerada"));
+        
+        gestorProducao.relatorioEstoque();
+        System.out.println("Estoque Total: " + gestorProducao.estoqueTotal() + " unidades");
+        
+        gestorVendas.relatorioVendas();
+        
+        gestorFinanceiro.relatorioFluxoCaixa();
+        
+        System.out.println("\n" + "=".repeat(60));
+    }
+    
+    public static void main(String[] args) {
+        SistemaONG sistema = new SistemaONG();
+        
+        sistema.login("admin", "admin123");
+        
+        sistema.inicializarDadosDemo();
+        
+        sistema.exibirDashboard();
+        
+        System.out.println("\nSistema executado com sucesso!");
+    }
+}
